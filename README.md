@@ -1,3 +1,11 @@
+# Netty Leak Test
+
+Run leak tests with `netty.resource-leak-detector-level` set to `PARANOID`:
+
+```bash
+./gradlew test --tests netty.leaks.MultipartLeakTest
+```
+
 ## Micronaut 4.10.12 Documentation
 
 - [User Guide](https://docs.micronaut.io/4.10.12/guide/index.html)

@@ -21,6 +21,10 @@ dependencies {
     runtimeOnly("ch.qos.logback:logback-classic")
     testImplementation("io.micronaut:micronaut-http-client")
     testRuntimeOnly("org.junit.platform:junit-platform-launcher")
+    testImplementation("io.micronaut.test:micronaut-test-netty-leak")
+    testImplementation("io.micronaut.test:micronaut-test-junit5")
+    testImplementation("org.assertj:assertj-core:3.26.3")
+    testImplementation("io.projectreactor:reactor-core")
 }
 
 
@@ -70,9 +74,8 @@ tasks.named<io.micronaut.gradle.docker.NativeImageDockerfile>("dockerfileNative"
     jdkVersion = "21"
 }
 
-
-
-
-
-
-
+tasks.test {
+    useJUnitPlatform()
+    systemProperty("netty.resource-leak-detector-level", "PARANOID")
+    systemProperty("io.netty.util.LeakPresenceDetector.trackCreationStack", "true")
+}
